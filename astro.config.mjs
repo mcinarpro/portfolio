@@ -9,7 +9,7 @@ import remarkGfm from 'remark-gfm';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://cv.mcinar.pro',
 
   integrations: [react(), mdx(), sitemap()],
 

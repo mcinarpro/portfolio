@@ -1,6 +1,7 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
+import { Lock } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -29,9 +30,13 @@ export function ProjectsSection() {
                             websites to complex web applications. Here are a few of my
                             favorites.
                         </p>
+                        <p className="text-xs text-muted-foreground/70 text-balance text-center inline-flex items-center gap-1.5">
+                            <Lock className="size-3 shrink-0" />
+                            These are confidential client projects (NDA) — previews link to each client&apos;s public site, not the private apps.
+                        </p>
                     </div>
                 </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
+                <div className="grid grid-cols-1 gap-3 max-w-[800px] mx-auto">
                     {DATA.projects.map((project, id) => (
                         <BlurFade
                             key={project.title}

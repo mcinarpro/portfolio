@@ -4,10 +4,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
 import { ContactSection } from "@/components/section/contact-section";
-import { HackathonsSection } from "@/components/section/hackathons-section";
 import { ProjectsSection } from "@/components/section/projects-section";
 import { WorkSection } from "@/components/section/work-section";
 import { ArrowUpRight } from "lucide-react";
+import { techIconSlug } from "@/lib/tech-icons";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -32,7 +32,7 @@ export function Home() {
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
               <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+                {DATA.avatarUrl && <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />}
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
               </Avatar>
             </BlurFade>
@@ -102,7 +102,10 @@ export function Home() {
                   </div>
                   <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
                     <span>
-                      {education.start} - {education.end}
+                      {education.start}
+                      {education.end && education.end !== education.start
+                        ? ` - ${education.end}`
+                        : ""}
                     </span>
                   </div>
                 </a>
@@ -117,11 +120,38 @@ export function Home() {
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
           <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+            {DATA.skills.map((skill, id) => {
+              const slug = techIconSlug(skill);
+              return (
+                <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+                  <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
+                    {slug && (
+                      <img
+                        src={`/tech/${slug}.svg`}
+                        alt=""
+                        aria-hidden
+                        className="size-4 shrink-0 object-contain"
+                      />
+                    )}
+                    <span className="text-foreground text-sm font-medium">{skill}</span>
+                  </div>
+                </BlurFade>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <section id="languages">
+        <div className="flex min-h-0 flex-col gap-y-4">
+          <BlurFade delay={BLUR_FADE_DELAY * 10}>
+            <h2 className="text-xl font-bold">Languages</h2>
+          </BlurFade>
+          <div className="flex flex-wrap gap-2">
+            {DATA.languages.map((language, id) => (
+              <BlurFade key={language.name} delay={BLUR_FADE_DELAY * 11 + id * 0.05}>
                 <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
-                  <span className="text-foreground text-sm font-medium">{skill.name}</span>
+                  <span className="text-foreground text-sm font-medium">{language.name}</span>
+                  <span className="text-muted-foreground text-xs">{language.level}</span>
                 </div>
               </BlurFade>
             ))}
@@ -131,11 +161,6 @@ export function Home() {
       <section id="projects">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
           <ProjectsSection />
-        </BlurFade>
-      </section>
-      <section id="hackathons">
-        <BlurFade delay={BLUR_FADE_DELAY * 13}>
-          <HackathonsSection />
         </BlurFade>
       </section>
       <section id="contact">

@@ -10,13 +10,13 @@ interface Props {
 }
 
 const {
-  title = "Dillion Verma",
-  description = "Software Engineer turned Entrepreneur. I love building things and helping people.",
-  image = "/me.png",
+  title = "Mehmet Cinar",
+  description = "Full-stack developer with 15+ years building reliable, scalable web apps with .NET, React and Next.js.",
+  image,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
+const ogImage = image ? new URL(image, Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -36,12 +36,12 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
 
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
 
     <script is:inline>
       if (localStorage.getItem("theme") === "dark") {
